@@ -1,0 +1,34 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Database
+backend/instance/*.db
+*.sqlite
+*.sqlite3
+
+# Uploads (keep the placeholder)
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Alembic
+backend/migrations/versions/__pycache__/
+
+# Testing
+.pytest_cache/
+htmlcov/
+.coverage
+
+# IDE
+.vscode/
+.idea/
+*.swp

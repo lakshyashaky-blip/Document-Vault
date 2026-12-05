@@ -1,0 +1,5 @@
+1. Double-click 1_SETUP.bat   (wait until it says SETUP DONE; takes several minutes, needs internet)
+2. Open backend\.env in Notepad, paste your Groq key after GROQ_API_KEY=  (no spaces, no quotes), save.
+3. Double-click 2_RUN.bat, then open http://localhost:5000
+4. Sign up with a new account (this is a fresh database), upload a PDF, ask questions.
+Optional: 3_EVAL.bat runs the retrieval evaluation.

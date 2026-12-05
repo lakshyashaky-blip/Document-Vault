@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="/static/js/theme.js"></script>
+<script src="/static/js/session-guard.js"></script>
+<title>The Vault — Document</title>
+<link rel="stylesheet" href="/static/css/style.css">
+<link rel="stylesheet" href="/static/css/chat.css">
+</head>
+<body>
+  <div class="shell">
+    <div class="masthead">
+      <h1>The <span class="stamp">Vault</span></h1>
+      <div class="user-tag">
+        <span id="user-email"></span>
+        <button class="btn-ghost" id="logout-btn">Log out</button>
+      </div>
+    </div>
+
+    <a href="/library.html" class="back-link">&larr; Back to library</a>
+
+    <div id="error-banner" class="error-banner"></div>
+
+    <div class="doc-header">
+      <div>
+        <h2 id="doc-title">Loading…</h2>
+        <div class="meta-line" id="doc-meta"></div>
+      </div>
+      <div class="actions-row">
+        <button class="btn-ghost" id="reindex-btn" title="Rebuild the search index for this document">Re-index</button>
+        <a class="btn btn-ghost" id="download-link" href="#">Download</a>
+        <button class="btn-danger" id="delete-btn">Delete</button>
+      </div>
+    </div>
+
+    <div class="text-panel" id="text-panel">Loading extracted text…</div>
+
+    <div class="ask-panel">
+      <div class="ask-head">
+        <h3>Ask this document</h3>
+        <button class="btn-ghost btn-small" id="clear-chat-btn" style="display:none;">Clear chat</button>
+      </div>
+
+      <div id="chat-thread" class="chat-thread" aria-live="polite"></div>
+
+      <div id="suggestions" class="suggestions">
+        <button class="chip" data-q="What is this document about?">What is this document about?</button>
+        <button class="chip" data-q="What are the key dates, names and amounts mentioned?">Key dates, names &amp; amounts</button>
+        <button class="chip" data-q="What are the main points?">Main points</button>
+      </div>
+
+      <div class="ask-row">
+        <input type="text" id="question-input" maxlength="2000" autocomplete="off"
+               placeholder="Ask a question — follow-ups like &quot;what about the second point?&quot; work too">
+        <button class="btn-primary" id="ask-btn" style="width:auto;">Ask</button>
+        <button class="btn-ghost" id="stop-btn" style="display:none;">Stop</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/document.js"></script>
+  <script src="/static/js/chat.js"></script>
+</body>
+</html>

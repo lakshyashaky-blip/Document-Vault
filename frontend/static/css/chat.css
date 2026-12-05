@@ -1,0 +1,134 @@
+/* Chat UI for the "Ask this document" panel. Loaded after style.css (uses its design tokens). */
+
+.ask-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.ask-head h3 { margin: 0; }
+.btn-small { padding: 5px 10px; font-size: 0.74rem; }
+
+.chat-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: 560px;
+  overflow-y: auto;
+  padding-right: 4px;
+  margin-bottom: 14px;
+}
+.chat-thread:empty { display: none; }
+
+.msg { max-width: 100%; animation: popIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+.msg-user {
+  align-self: flex-end;
+  max-width: 82%;
+  background: var(--btn-primary-bg);
+  color: var(--accent-ink);
+  padding: 9px 14px;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  box-shadow: var(--btn-primary-shadow);
+}
+:root[data-theme="light"] .msg-user,
+:root:not([data-theme]) .msg-user { border-radius: 16px 16px 4px 16px; }
+
+.msg-assistant .answer-block { margin-top: 0; overflow-wrap: anywhere; }
+.answer-block.is-error { border-left-color: var(--danger); color: var(--error-text); }
+.answer-block.is-unsure { border-left-color: var(--text-dim); color: var(--text-dim); font-style: italic; }
+.msg-note { font-size: 0.74rem; color: var(--text-dim); margin-top: 6px; font-family: 'JetBrains Mono', monospace; }
+.msg-note:empty { display: none; }
+
+/* citation badges inside the answer */
+.cite {
+  display: inline-block;
+  min-width: 18px;
+  padding: 0 5px;
+  margin: 0 1px;
+  line-height: 18px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-align: center;
+  vertical-align: super;
+  color: var(--accent-ink);
+  background: var(--cite-bg);
+  border-radius: 9px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.18s ease, background-color 0.2s ease, color 0.2s ease;
+}
+.cite:hover { background: var(--cite-hover-bg) !important; color: var(--cite-hover-fg); transform: scale(1.15); }
+.cite.static { vertical-align: baseline; cursor: default; flex-shrink: 0; }
+.cite.static:hover { transform: none; }
+
+/* sources under each answer */
+.sources { margin-top: 10px; }
+.sources:empty { display: none; }
+.sources-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 4px;
+}
+
+.source { border-top: 1px solid var(--line); font-size: 0.8rem; }
+.source summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 2px;
+  cursor: pointer;
+  list-style: none;
+  color: var(--text-dim);
+  transition: color 0.2s ease;
+}
+.source summary:hover { color: var(--accent-bright); }
+.source summary::-webkit-details-marker { display: none; }
+.source summary::after { content: "▸"; margin-left: auto; font-size: 0.7rem; transition: transform 0.25s ease; }
+.source[open] summary::after { content: "▸"; transform: rotate(90deg); }
+.source[open] > :not(summary) { animation: fadeIn 0.3s ease both; }
+.source.cited summary { color: var(--text); }
+.source.cited .cite.static { background: var(--cite-bg); }
+.source:not(.cited) .cite.static { background: var(--cite-idle-bg); color: var(--cite-idle-fg); }
+
+.src-file { font-family: 'JetBrains Mono', monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 40%; }
+.src-page, .src-score { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; white-space: nowrap; }
+
+.source blockquote {
+  margin: 2px 0 8px;
+  padding: 8px 12px;
+  border-left: 2px solid var(--accent);
+  background: var(--surface-solid);
+  color: var(--text-dim);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+.source .jump { margin-bottom: 10px; }
+
+/* suggestion chips */
+.suggestions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.chip {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--text-dim);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  animation: popIn 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.chip:nth-child(2) { animation-delay: 0.07s; }
+.chip:nth-child(3) { animation-delay: 0.14s; }
+.chip:hover { border-color: var(--accent-bright); color: var(--accent-bright); transform: translateY(-2px); box-shadow: var(--shadow-soft); background: var(--surface-solid); }
+
+.ask-row input:disabled { opacity: 0.6; }
+
+/* flash highlights when jumping to a page / source */
+@keyframes flash-bg { from { background: var(--flash); } to { background: transparent; } }
+.page-marker.flash { animation: flash-bg 1.6s ease-out; }
+.source.flash { animation: flash-bg 1.6s ease-out; }

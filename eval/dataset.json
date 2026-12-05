@@ -1,0 +1,257 @@
+{
+  "description": "Retrieval evaluation set: 24 answerable questions (each with the exact evidence phrase that answers it) and 6 unanswerable questions for the 'I don't know' gate.",
+  "questions": [
+    {
+      "id": "h01",
+      "question": "How much is the security deposit for the hostel and when is it returned?",
+      "doc": "hostel_handbook.txt",
+      "page": 1,
+      "evidence": "refundable security deposit of 5,000 rupees",
+      "style": "lexical",
+      "answerable": true
+    },
+    {
+      "id": "h02",
+      "question": "What is the penalty if I pay my residence fee after the deadline?",
+      "doc": "hostel_handbook.txt",
+      "page": 1,
+      "evidence": "late fee of 50 rupees per day",
+      "style": "paraphrase",
+      "answerable": true
+    },
+    {
+      "id": "h03",
+      "question": "Until what time can guests stay with me in the residence?",
+      "doc": "hostel_handbook.txt",
+      "page": 3,
+      "evidence": "between 16:00 and 19:00",
+      "style": "paraphrase",
+      "answerable": true
+    },
+    {
+      "id": "h04",
+      "question": "Can I cook with an induction stove in my room?",
+      "doc": "hostel_handbook.txt",
+      "page": 2,
+      "evidence": "induction cooktops and heaters are not permitted in rooms",
+      "style": "paraphrase",
+      "answerable": true
+    },
+    {
+      "id": "l01",
+      "question": "How many books can a postgraduate student borrow at once?",
+      "doc": "library_policy.txt",
+      "page": 1,
+      "evidence": "Postgraduate students may borrow up to six books at a time",
+      "style": "lexical",
+      "answerable": true
+    },
+    {
+      "id": "l02",
+      "question": "What is the fine per day for returning a library book late?",
+      "doc": "library_policy.txt",
+      "page": 2,
+      "evidence": "overdue fine is 2 rupees per day",
+      "style": "lexical",
+      "answerable": true
+    },
+    {
+      "id": "l03",
+      "question": "How do I get hold of a book that the library does not have?",
+      "doc": "library_policy.txt",
+      "page": 3,
+      "evidence": "inter-library loan service",
+      "style": "paraphrase",
+      "answerable": true
+    },
+    {
+      "id": "l04",
+      "question": "For how long can research scholars keep a book?",
+      "doc": "library_policy.txt",
+      "page": 1,
+      "evidence": "research scholars may borrow up to ten books for 30 days",
+      "style": "lexical",
+      "answerable": true
+    },
+    {
+      "id": "v01",
+      "question": "How many days of paid sick leave do employees get each year?",
+      "doc": "leave_policy.txt",
+      "page": 2,
+      "evidence": "12 days of paid sick leave per year",
+      "style": "lexical",
+      "answerable": true
+    },
+    {
+      "id": "v02",
+      "question": "What is the notice period if I resign during probation?",
+      "doc": "leave_policy.txt",
+      "page": 3,
+      "evidence": "30 days for employees on probation",
+      "style": "lexical",
+      "answerable": true
+    },
+    {
+      "id": "v03",
+      "question": "How many days off can a new father take?",
+      "doc": "leave_policy.txt",
+      "page": 2,
+      "evidence": "10 working days of paid paternity leave",
+      "style": "paraphrase",
+      "answerable": true
+    },
+    {
+      "id": "v04",
+      "question": "How many leave days can I carry over to next year?",
+      "doc": "leave_policy.txt",
+      "page": 1,
+      "evidence": "Up to 10 unused annual leave days can be carried forward",
+      "style": "paraphrase",
+      "answerable": true
+    },
+    {
+      "id": "r01",
+      "question": "What is the monthly rent for the flat?",
+      "doc": "lease_agreement.txt",
+      "page": 1,
+      "evidence": "monthly rent is 22,500 rupees",
+      "style": "lexical",
+      "answerable": true
+    },
+    {
+      "id": "r02",
+      "question": "How much notice must I give to end the lease early?",
+      "doc": "lease_agreement.txt",
+      "page": 3,
+      "evidence": "two months of written notice",
+      "style": "lexical",
+      "answerable": true
+    },
+    {
+      "id": "r03",
+      "question": "Am I allowed to keep a cat in the apartment?",
+      "doc": "lease_agreement.txt",
+      "page": 2,
+      "evidence": "Pets are allowed only with the written consent of the Landlord",
+      "style": "paraphrase",
+      "answerable": true
+    },
+    {
+      "id": "r04",
+      "question": "What happens if I stay in the flat after the lease has expired?",
+      "doc": "lease_agreement.txt",
+      "page": 3,
+      "evidence": "rent will be charged at 1.5 times the monthly amount",
+      "style": "paraphrase",
+      "answerable": true
+    },
+    {
+      "id": "m01",
+      "question": "What does the F1 score measure?",
+      "doc": "ml_lecture_notes.txt",
+      "page": 3,
+      "evidence": "harmonic mean of precision and recall",
+      "style": "lexical",
+      "answerable": true
+    },
+    {
+      "id": "m02",
+      "question": "Which regularization method can set some weights exactly to zero?",
+      "doc": "ml_lecture_notes.txt",
+      "page": 2,
+      "evidence": "can drive some weights exactly to zero",
+      "style": "lexical",
+      "answerable": true
+    },
+    {
+      "id": "m03",
+      "question": "How can I tell whether my neural network is memorizing the training set?",
+      "doc": "ml_lecture_notes.txt",
+      "page": 1,
+      "evidence": "compare training error with validation error",
+      "style": "paraphrase",
+      "answerable": true
+    },
+    {
+      "id": "m04",
+      "question": "Why is accuracy a poor metric when the classes are imbalanced?",
+      "doc": "ml_lecture_notes.txt",
+      "page": 3,
+      "evidence": "it can be misleading when one class dominates the dataset",
+      "style": "paraphrase",
+      "answerable": true
+    },
+    {
+      "id": "f01",
+      "question": "How many Gunicorn workers should I start with?",
+      "doc": "flask_ops_guide.txt",
+      "page": 1,
+      "evidence": "two to four worker processes per CPU core",
+      "style": "lexical",
+      "answerable": true
+    },
+    {
+      "id": "f02",
+      "question": "Why does my streamed response show up all at once behind Nginx?",
+      "doc": "flask_ops_guide.txt",
+      "page": 1,
+      "evidence": "Disable proxy buffering for endpoints that stream responses",
+      "style": "paraphrase",
+      "answerable": true
+    },
+    {
+      "id": "f03",
+      "question": "How often should database backups be taken?",
+      "doc": "flask_ops_guide.txt",
+      "page": 2,
+      "evidence": "automated backups of the database every night",
+      "style": "lexical",
+      "answerable": true
+    },
+    {
+      "id": "f04",
+      "question": "What should I do if an API key is accidentally pushed to GitHub?",
+      "doc": "flask_ops_guide.txt",
+      "page": 3,
+      "evidence": "Rotate any API key immediately if it is ever committed to a public repository",
+      "style": "paraphrase",
+      "answerable": true
+    },
+    {
+      "id": "u01",
+      "question": "What is the capital of Australia?",
+      "answerable": false,
+      "kind": "off-topic"
+    },
+    {
+      "id": "u02",
+      "question": "Who is the chief executive officer of Northwind Technologies?",
+      "answerable": false,
+      "kind": "near-topic"
+    },
+    {
+      "id": "u03",
+      "question": "What is the wifi password for Orchard Hall?",
+      "answerable": false,
+      "kind": "near-topic"
+    },
+    {
+      "id": "u04",
+      "question": "How do I train a transformer language model from scratch?",
+      "answerable": false,
+      "kind": "adjacent-topic"
+    },
+    {
+      "id": "u05",
+      "question": "Does the library offer free 3D printing for students?",
+      "answerable": false,
+      "kind": "near-topic"
+    },
+    {
+      "id": "u06",
+      "question": "How do I configure Kubernetes autoscaling for my cluster?",
+      "answerable": false,
+      "kind": "adjacent-topic"
+    }
+  ]
+}

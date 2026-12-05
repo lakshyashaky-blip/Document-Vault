@@ -1,0 +1,14 @@
+**/__pycache__
+**/*.pyc
+**/*.pyo
+**/*.pyd
+*.egg-info
+.git
+.gitignore
+.env
+.env.*
+backend/instance/
+backend/uploads/
+tests/
+*.db
+*.sqlite
